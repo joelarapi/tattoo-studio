@@ -408,28 +408,28 @@
   line-height: 1.65;
 }
 
+/* Match the site's regular gold CTAs: solid brand gold and gently squared corners. */
 .goldButton {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 15px;
+  gap: 8px;
   max-width: 100%;
-  padding: 10px 11px 10px 19px;
-  border-radius: 999px;
-  background: linear-gradient(110deg, var(--journal-highlight), var(--journal-gold));
-  color: #171109;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.055em;
-  line-height: 1.4;
+  padding: 16px 22px;
+  border-radius: 5px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
   text-decoration: none;
   text-transform: uppercase;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .goldButton:hover {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
+  background-color: var(--color-accent-hover);
 }
 
 .goldButton:focus-visible {
@@ -437,25 +437,17 @@
   outline-offset: 3px;
 }
 
+/* No circular arrow badge; keep the same simple arrow used by brand buttons. */
 .buttonIcon {
-  display: grid;
   flex: none;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border: 1px solid rgba(23, 17, 9, 0.36);
-  border-radius: 50%;
+  line-height: 1;
 }
 
+/* Action already supplies btn + btn-accent; only add article-specific spacing. */
 .backButton {
   margin-top: 42px;
-  border-radius: 999px;
-  background: linear-gradient(110deg, var(--journal-highlight), var(--journal-gold));
-  color: #171109;
-  font-weight: 700;
-  transition: filter 0.2s ease;
+  border-radius: 5px;
 }
-.backButton:hover { filter: brightness(1.1); }
 
 .author {
   margin-top: 22px;
