@@ -14,7 +14,7 @@ import { getArticleTemplate, getPost, getPosts, getSiteSettings } from '@/lib/da
 import { formatDate } from '@/lib/format'
 import { pageMetadata } from '@/lib/metadata'
 import { categoryTitle } from '@/lib/posts'
-import { getServerURL } from '@/lib/preview'
+import { getCanonicalOrigin } from '@/lib/site-url'
 import { pathForDoc } from '@/lib/routes'
 import { headingNodeId, tableOfContents } from '@/lib/toc'
 import type { Artist, CallToActionBlock, Media } from '@/payload-types'
@@ -117,7 +117,7 @@ export default async function ArticlePage({ params }: Props) {
   const contents = tableOfContents(post.content)
   const category = categoryTitle(post)
   const date = formatDate(post.publishedAt)
-  const url = `${getServerURL()}${pathForDoc('posts', slug)}`
+  const url = new URL(pathForDoc('posts', slug), getCanonicalOrigin()).href
   const journalPath = pathForDoc('pages', 'journal')
 
   return (
@@ -137,7 +137,7 @@ export default async function ArticlePage({ params }: Props) {
           description: post.excerpt,
           datePublished: post.publishedAt,
           dateModified: post.updatedAt,
-          image: cover?.url ?? undefined,
+          image: cover?.url ? new URL(cover.url, getCanonicalOrigin()).href : undefined,
           url,
           author: author
             ? { '@type': 'Person', name: author.name }
@@ -148,9 +148,13 @@ export default async function ArticlePage({ params }: Props) {
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <Link href={journalPath} className={styles.backLink}>
-            ← {labels.backLabel}
-          </Link>
+          <nav aria-label="Breadcrumb" className={`${styles.backLink} flex flex-wrap gap-2`}>
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={journalPath}>Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{post.title}</span>
+          </nav>
           <span className={styles.meta}>{[category, date].filter(Boolean).join(' / ')}</span>
           <h1 className={styles.headline}>{post.title}</h1>
           {post.excerpt && <p className={styles.intro}>{post.excerpt}</p>}
