@@ -13,7 +13,7 @@ This is a manual action: saving a portfolio piece does not automatically publish
    Confirm `NEXT_PUBLIC_SITE_URL` matches the intended www or non-www domain and
    `PAYLOAD_SECRET` is set. Redeploy.
 3. Log in to the CMS in the browser you will use for publishing. Open `/pinterest`, choose
-   **Connect Pinterest**, and grant board read and Pin write access to the business account.
+   **Connect Pinterest**, and grant board read/write and Pin read/write access to the business account.
 4. Choose a portfolio piece, its photo, and a Pinterest board; select **Publish selected photo**.
    The Pin links to that piece's page. Only pieces with `clientConsent` are offered.
 

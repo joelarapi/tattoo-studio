@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   url.searchParams.set('client_id', appId)
   url.searchParams.set('redirect_uri', redirectUri)
   url.searchParams.set('response_type', 'code')
-  url.searchParams.set('scope', 'boards:read,pins:write')
+  url.searchParams.set('scope', 'boards:read,boards:write,pins:read,pins:write')
   url.searchParams.set('state', state)
   const response = NextResponse.redirect(url)
   response.cookies.set(STATE_COOKIE, state, { ...cookieOptions, maxAge: 600 })
