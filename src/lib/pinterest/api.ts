@@ -76,6 +76,15 @@ export async function pinterestRequest(
     },
     cache: 'no-store',
   })
-  if (!response.ok) throw new Error(`Pinterest API request failed (${response.status})`)
+  if (!response.ok) {
+    const detail = await response.json().catch(() => null)
+    const code = detail && typeof detail === 'object' && 'code' in detail ? detail.code : null
+    const message = detail && typeof detail === 'object' && 'message' in detail ? detail.message : null
+    throw new Error(
+      `Pinterest API request failed (${response.status})` +
+        (typeof code === 'number' ? `, code ${code}` : '') +
+        (typeof message === 'string' ? `: ${message.slice(0, 200)}` : ''),
+    )
+  }
   return response.json() as Promise<unknown>
 }

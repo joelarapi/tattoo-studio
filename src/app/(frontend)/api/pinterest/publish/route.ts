@@ -68,11 +68,12 @@ export async function POST(request: NextRequest) {
     if (session !== saved)
       response.cookies.set(TOKEN_COOKIE, encryptSession(session), cookieOptions)
     return response
-  } catch {
-    const response = NextResponse.redirect(
-      new URL('/pinterest?status=publish-error', request.url),
-      303,
-    )
+  } catch (error) {
+    const destination = new URL('/pinterest?status=publish-error', request.url)
+    if (error instanceof Error && error.message.startsWith('Pinterest API request failed')) {
+      destination.searchParams.set('error', error.message)
+    }
+    const response = NextResponse.redirect(destination, 303)
     if (session && session !== saved)
       response.cookies.set(TOKEN_COOKIE, encryptSession(session), cookieOptions)
     return response
