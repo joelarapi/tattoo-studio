@@ -18,6 +18,8 @@ const notices: Record<string, string> = {
   'connect-error': 'Pinterest could not connect. Please try again.',
   'publish-error':
     'Pinterest could not publish the Pin. Check the board and image, then try again.',
+  'board-created': 'Sandbox portfolio board created. Choose it below to test a Pin.',
+  'board-error': 'Could not create the Sandbox board. Reconnect and try again.',
 }
 
 export default async function PinterestPage({
@@ -29,7 +31,9 @@ export default async function PinterestPage({
   const { user } = await payload.auth({ headers: await headers() })
   if (!hasRole(user, 'admin', 'editor')) redirect('/admin/login')
 
-  const connected = Boolean(decryptSession((await cookies()).get(TOKEN_COOKIE)?.value))
+  const session = decryptSession((await cookies()).get(TOKEN_COOKIE)?.value)
+  const connected = Boolean(session)
+  const sandbox = session?.environment === 'sandbox'
   const result = await payload.find({
     collection: 'portfolio-items',
     where: { clientConsent: { equals: true } },
@@ -64,6 +68,16 @@ export default async function PinterestPage({
         )}
         {connected ? (
           <>
+            <p className="mt-5 text-sm">
+              {sandbox
+                ? 'Sandbox mode: test Pins are visible only to this Pinterest account.'
+                : 'Production mode: creating Pins requires Pinterest Standard access.'}
+            </p>
+            {sandbox && (
+              <form action="/api/pinterest/sandbox-board" method="post" className="mt-5">
+                <button type="submit" className="link-text">Create Sandbox portfolio board</button>
+              </form>
+            )}
             <Publisher pieces={pieces} />
             <Link
               href="/api/pinterest/connect"
@@ -72,6 +86,13 @@ export default async function PinterestPage({
             >
               Reconnect Pinterest
             </Link>
+            <Link
+              href={sandbox ? '/api/pinterest/connect' : '/api/pinterest/connect?sandbox=1'}
+              prefetch={false}
+              className="ml-6 mt-8 link-text inline-block"
+            >
+              {sandbox ? 'Switch to production' : 'Connect Sandbox for Trial test'}
+            </Link>
             <form action="/api/pinterest/disconnect" method="post" className="mt-10">
               <button type="submit" className="link-text">
                 Disconnect this browser
@@ -79,17 +100,18 @@ export default async function PinterestPage({
             </form>
           </>
         ) : (
-          <Link
-            className="mt-8 btn inline-flex btn-accent"
-            href="/api/pinterest/connect"
-            prefetch={false}
-          >
-            Connect Pinterest
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link className="btn inline-flex btn-accent" href="/api/pinterest/connect" prefetch={false}>
+              Connect Pinterest
+            </Link>
+            <Link className="btn inline-flex btn-accent" href="/api/pinterest/connect?sandbox=1" prefetch={false}>
+              Connect Sandbox for Trial test
+            </Link>
+          </div>
         )}
         <p className="mt-8 text-sm">
-          With Pinterest Trial access, Pins are visible only to the account owner. Standard access
-          is required for public Pins.
+          Pinterest Trial access creates Pins only in Sandbox, visible to the account owner.
+          Standard access is required to publish public Pins in production.
         </p>
       </div>
     </main>

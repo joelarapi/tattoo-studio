@@ -13,6 +13,7 @@ export type PinterestSession = {
   accessToken: string
   refreshToken: string
   expiresAt: number
+  environment?: 'sandbox' | 'production'
 }
 
 function key() {
