@@ -1176,7 +1176,7 @@ export interface WorkShowcaseBlock {
   blockType: 'workShowcase';
 }
 /**
- * Finished tattoos. Each piece gets its own page. Drag rows to reorder. The homepage shows the pieces chosen in Pages → Homepage → Portfolio.
+ * Finished tattoos. Each piece gets its own page. Drag rows to reorder. The homepage shows the pieces chosen in Pages → Homepage → Portfolio. To share approved photos on Pinterest, open /pinterest while logged in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portfolio-items".
