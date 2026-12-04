@@ -23,7 +23,7 @@ const notices: Record<string, string> = {
 export default async function PinterestPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>
+  searchParams: Promise<{ status?: string; error?: string }>
 }) {
   const payload = await getPayloadClient()
   const { user } = await payload.auth({ headers: await headers() })
@@ -46,7 +46,7 @@ export default async function PinterestPage({
       ),
     }))
     .filter((piece) => piece.photos.length > 0)
-  const { status } = await searchParams
+  const { status, error } = await searchParams
 
   return (
     <main className="min-h-screen px-site py-section text-white">
@@ -57,6 +57,9 @@ export default async function PinterestPage({
         {status && notices[status] && (
           <p role="status" className="mt-5 border border-white/30 p-4">
             {notices[status]}
+            {status === 'publish-error' && error?.startsWith('Pinterest API request failed') && (
+              <span className="mt-2 block text-sm">{error.slice(0, 260)}</span>
+            )}
           </p>
         )}
         {connected ? (
