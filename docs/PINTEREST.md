@@ -5,12 +5,13 @@ This is a manual action: saving a portfolio piece does not automatically publish
 
 ## Setup
 
-1. In the Pinterest developer app, register the exact redirect URI
-   `https://londoninktattoo.com/api/pinterest/callback`.
+1. In the Pinterest developer app, register the exact redirect URI for the production
+   `NEXT_PUBLIC_SITE_URL`. Production currently uses
+   `https://www.londoninktattoo.com/api/pinterest/callback` (the non-www variant is registered too).
 2. In the Vercel Production environment, set `PINTEREST_APP_SECRET` (server-side only).
    The code defaults to this app's public ID `1648900`; `PINTEREST_APP_ID` can override it.
-   Confirm `NEXT_PUBLIC_SITE_URL` is
-   `https://londoninktattoo.com` and `PAYLOAD_SECRET` is set. Redeploy.
+   Confirm `NEXT_PUBLIC_SITE_URL` matches the intended www or non-www domain and
+   `PAYLOAD_SECRET` is set. Redeploy.
 3. Log in to the CMS in the browser you will use for publishing. Open `/pinterest`, choose
    **Connect Pinterest**, and grant board read and Pin write access to the business account.
 4. Choose a portfolio piece, its photo, and a Pinterest board; select **Publish selected photo**.
