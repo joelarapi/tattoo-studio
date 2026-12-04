@@ -1,6 +1,7 @@
 import type { PinterestSession } from './session'
 
 const API = 'https://api.pinterest.com/v5'
+const SANDBOX_API = 'https://api-sandbox.pinterest.com/v5'
 
 export function pinterestConfig() {
   const appId = process.env.PINTEREST_APP_ID || '1648900'
@@ -14,9 +15,9 @@ export function pinterestConfig() {
   }
 }
 
-async function tokenRequest(body: URLSearchParams) {
+async function tokenRequest(body: URLSearchParams, environment: 'sandbox' | 'production') {
   const { appId, appSecret } = pinterestConfig()
-  const result = await fetch(`${API}/oauth/token`, {
+  const result = await fetch(`${environment === 'sandbox' ? SANDBOX_API : API}/oauth/token`, {
     method: 'POST',
     headers: {
       Authorization: `Basic ${Buffer.from(`${appId}:${appSecret}`).toString('base64')}`,
@@ -43,16 +44,18 @@ async function tokenRequest(body: URLSearchParams) {
     accessToken: token.access_token,
     refreshToken: token.refresh_token,
     expiresAt: Date.now() + token.expires_in * 1000,
+    environment,
   } satisfies PinterestSession
 }
 
-export function exchangeCode(code: string) {
+export function exchangeCode(code: string, environment: 'sandbox' | 'production' = 'production') {
   return tokenRequest(
     new URLSearchParams({
       grant_type: 'authorization_code',
       code,
       redirect_uri: pinterestConfig().redirectUri,
     }),
+    environment,
   )
 }
 
@@ -60,6 +63,7 @@ export async function freshSession(session: PinterestSession) {
   if (session.expiresAt > Date.now() + 5 * 60 * 1000) return session
   return tokenRequest(
     new URLSearchParams({ grant_type: 'refresh_token', refresh_token: session.refreshToken }),
+    session.environment === 'sandbox' ? 'sandbox' : 'production',
   )
 }
 
@@ -68,7 +72,7 @@ export async function pinterestRequest(
   session: PinterestSession,
   init?: RequestInit,
 ) {
-  const response = await fetch(`${API}${path}`, {
+  const response = await fetch(`${session.environment === 'sandbox' ? SANDBOX_API : API}${path}`, {
     ...init,
     headers: {
       Authorization: `Bearer ${session.accessToken}`,

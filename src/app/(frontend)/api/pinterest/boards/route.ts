@@ -19,8 +19,18 @@ export async function GET(request: NextRequest) {
   let session: PinterestSession | undefined
   try {
     session = await freshSession(saved)
-    const boards = await pinterestRequest('/boards?page_size=100', session)
-    const response = NextResponse.json(boards)
+    let bookmark: string | undefined
+    let boards: { items?: { id: string; name: string }[]; bookmark?: string } = {}
+    const items: { id: string; name: string }[] = []
+    for (let page = 0; page < 10; page++) {
+      const query = new URLSearchParams({ page_size: '250' })
+      if (bookmark) query.set('bookmark', bookmark)
+      boards = (await pinterestRequest(`/boards?${query}`, session)) as typeof boards
+      items.push(...(boards.items ?? []))
+      bookmark = boards.bookmark
+      if (!bookmark || items.length >= 100) break
+    }
+    const response = NextResponse.json({ items: items.slice(0, 100), bookmark })
     if (session !== saved)
       response.cookies.set(TOKEN_COOKIE, encryptSession(session), cookieOptions)
     return response

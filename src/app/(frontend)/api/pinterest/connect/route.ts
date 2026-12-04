@@ -16,6 +16,7 @@ export async function GET(request: NextRequest) {
     return new Response('Pinterest configuration is missing', { status: 503 })
   }
   const state = randomBytes(32).toString('base64url')
+  const environment = request.nextUrl.searchParams.get('sandbox') === '1' ? 'sandbox' : 'production'
   const url = new URL('https://www.pinterest.com/oauth/')
   url.searchParams.set('client_id', appId)
   url.searchParams.set('redirect_uri', redirectUri)
@@ -23,6 +24,6 @@ export async function GET(request: NextRequest) {
   url.searchParams.set('scope', 'boards:read,boards:write,pins:read,pins:write')
   url.searchParams.set('state', state)
   const response = NextResponse.redirect(url)
-  response.cookies.set(STATE_COOKIE, state, { ...cookieOptions, maxAge: 600 })
+  response.cookies.set(STATE_COOKIE, `${environment}.${state}`, { ...cookieOptions, maxAge: 600 })
   return response
 }

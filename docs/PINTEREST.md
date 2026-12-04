@@ -24,7 +24,9 @@ dashboard loads boards or publishes a Pin; if it is unused beyond the refresh-to
 reconnect. **Disconnect this browser** removes the local connection; revoke the app in Pinterest
 account settings if you need to invalidate the Pinterest authorization itself.
 
-The Pinterest app currently has Trial access. Its API-created Pins are visible only to their
-creator. For public Pins, record a demo of the OAuth connection and publishing action, then
-request Standard access in the Pinterest developer dashboard. Do not use the app page's
-read-only test token for publishing.
+The Pinterest app currently has Trial access. For a test, choose **Connect Sandbox for Trial test**,
+authorize the same scopes, create a Sandbox portfolio board, and publish an approved photo to it.
+Sandbox uses a separate OAuth token and endpoint, and its Pins are visible only to the creator.
+Switch back to production and reconnect after Standard access is granted. To request Standard,
+record a demo of OAuth and Sandbox publishing, then submit it in the developer dashboard.
+Do not use the app page's read-only production-limited token for publishing.
