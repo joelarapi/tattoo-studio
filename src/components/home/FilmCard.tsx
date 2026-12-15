@@ -45,16 +45,14 @@ export function FilmCard({
           </span>
         )}
       </div>
-      <div className="p-4 md:p-5">
-        <h3 className="text-[22px] font-normal tracking-[-1px]">{item.title} — Video</h3>
-        <Link
-          href={pathForDoc('portfolio-items', item.slug)}
-          className="mt-3 link-text inline-block"
-          aria-label={`${detailsLabel}: ${item.title}`}
-        >
-          {detailsLabel} ↗&#xFE0E;
-        </Link>
-      </div>
+      <Link href={pathForDoc('portfolio-items', item.slug)} className="group block p-4 md:p-5">
+        <span className="block text-[22px] font-normal tracking-[-1px] text-text">
+          {item.title} — Video
+        </span>
+        <span className="mt-3 link-text group-hover:border-accent">
+          {detailsLabel} <span aria-hidden="true">↗&#xFE0E;</span>
+        </span>
+      </Link>
     </article>
   )
 }

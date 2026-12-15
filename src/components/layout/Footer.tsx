@@ -90,10 +90,10 @@ export function Footer({
         <Wordmark settings={settings} />
 
         <div>
-          <h2 className="font-label text-[12px] tracking-[0.12em] text-faint uppercase">
+          <div id="footer-pages" className="font-label text-[12px] tracking-[0.12em] text-faint uppercase">
             Pages
-          </h2>
-          <ul className="mt-5 flex flex-col gap-3">
+          </div>
+          <ul aria-labelledby="footer-pages" className="mt-5 flex flex-col gap-3">
             {pageLinks.filter((_, index) => index % 2 === 0).map((link) => (
               <li key={pathname(link.href)}>
                 <Link href={link.href} className="text-[14px] transition-colors hover:text-accent">
@@ -105,8 +105,7 @@ export function Footer({
         </div>
 
         <div className="lg:pt-[38px]">
-          <h2 className="sr-only">More pages</h2>
-          <ul className="flex flex-col gap-3">
+          <ul aria-label="More pages" className="flex flex-col gap-3">
             {pageLinks.filter((_, index) => index % 2 === 1).map((link) => (
               <li key={pathname(link.href)}>
                 <Link href={link.href} className="text-[14px] transition-colors hover:text-accent">
@@ -118,10 +117,10 @@ export function Footer({
         </div>
 
         <div>
-          <h2 className="font-label text-[12px] tracking-[0.12em] text-faint uppercase">
+          <div id="footer-travel-guides" className="font-label text-[12px] tracking-[0.12em] text-faint uppercase">
             Travel guides
-          </h2>
-          <ul className="mt-5 flex flex-col gap-3">
+          </div>
+          <ul aria-labelledby="footer-travel-guides" className="mt-5 flex flex-col gap-3">
             {travelGuides.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-[14px] transition-colors hover:text-accent">

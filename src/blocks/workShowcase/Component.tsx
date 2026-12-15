@@ -61,6 +61,7 @@ export function WorkShowcase({ block, data, ctx }: BlockProps<'workShowcase', Da
               key={item.id}
               item={item}
               position={index + 1}
+              titleAs="span"
               imageClassName="h-[390px] md:h-[310px] lg:h-[400px] 2xl:h-[400px]"
             />
           ))}
