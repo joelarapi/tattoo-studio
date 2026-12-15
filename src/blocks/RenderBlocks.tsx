@@ -53,7 +53,6 @@ export async function RenderBlocks({
     const id = block.blockType === 'enquiry' ? ENQUIRY_ID : settings?.anchor
     return id && settings?.jumpLabel ? [{ id, label: settings.jumpLabel }] : []
   })
-  const startsWithHero = Boolean(shown[0]?.entry.hero)
   let count = 0
 
   return shown.map(({ block, entry, data }, index) => {
@@ -61,7 +60,7 @@ export async function RenderBlocks({
     const ctx: BlockContext = {
       ...context,
       number: numberSections && entry.numbered ? ++count : undefined,
-      headingAs: titleFromFirst && index === 0 && !startsWithHero ? 'h1' : 'h2',
+      headingAs: titleFromFirst && index === 0 ? 'h1' : 'h2',
       jumpLinks,
     }
     return <Component key={block.id ?? index} block={block} data={data} ctx={ctx} />
