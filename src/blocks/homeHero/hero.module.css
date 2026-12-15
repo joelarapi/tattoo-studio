@@ -78,7 +78,7 @@
 .word {
   position: absolute;
   top: 300px;
-  font-family: var(--font-inter-tight), Inter, Arial, sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 8.5vw;
   font-weight: 900;
   line-height: 0.8;
@@ -99,7 +99,7 @@
   position: absolute;
   right: 76px;
   top: calc(300px + 8vw);
-  font-family: var(--font-inter-tight), Inter, Arial, sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
   font-size: 5.8vw;
   font-weight: 800;
   line-height: 0.85;
