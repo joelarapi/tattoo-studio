@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      {
+        pathname: '/images/hero/**',
+        search: '',
+      },
     ],
     remotePatterns: publicMediaURL
       ? [
