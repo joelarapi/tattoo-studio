@@ -1,7 +1,5 @@
 import Image from 'next/image'
 
-import { interTight } from '@/app/(frontend)/fonts'
-
 import type { BlockProps } from '../types'
 import { HeroPointer } from './HeroPointer'
 import styles from './hero.module.css'
@@ -12,7 +10,7 @@ const HERO_ID = 'hero'
 export function HomeHero({ ctx }: BlockProps<'homeHero'>) {
   const Title = ctx.headingAs === 'h1' ? 'h1' : 'h2'
   return (
-    <div className={`${styles.shell} ${interTight.variable}`} data-block="homeHero">
+    <div className={styles.shell} data-block="homeHero">
       <section id={HERO_ID} className={styles.hero} aria-labelledby="hero-title">
         <HeroPointer target={HERO_ID} />
         <div
